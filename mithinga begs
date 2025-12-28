@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Make Him Beg</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      padding: 40px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #character {
+      margin-top: 30px;
+      display: none;
+    }
+
+    #head {
+      width: 180px;
+      border-radius: 50%;
+      border: 4px solid #333;
+    }
+
+    #sorryText {
+      font-size: 22px;
+      margin-top: 15px;
+    }
+
+    #counter {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    #flower {
+      display: none;
+      margin-top: 30px;
+      font-size: 60px;
+    }
+
+    #love {
+      display: none;
+      font-size: 40px;
+      color: #d00000;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Press responsibly.</h1>
+
+  <button id="startBtn">Press to make your boyfriend beg</button>
+
+  <div id="character">
+    <img id="head" src="head.jpg" alt="apologizing head" />
+    <div id="sorryText">Sorry 😔</div>
+    <div id="counter">Sorries: 0</div>
+  </div>
+
+  <div id="flower">🌸</div>
+  <div id="love">I love you ❤️</div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const character = document.getElementById("character");
+    const counterEl = document.getElementById("counter");
+    const flower = document.getElementById("flower");
+    const love = document.getElementById("love");
+
+    let sorryCount = 0;
+    let intervalId = null;
+
+    startBtn.addEventListener("click", () => {
+      startBtn.disabled = true;
+      character.style.display = "block";
+
+      intervalId = setInterval(() => {
+        sorryCount++;
+        counterEl.textContent = "Sorries: " + sorryCount;
+
+        if (sorryCount >= 10) {
+          clearInterval(intervalId);
+          flower.style.display = "block";
+          love.style.display = "block";
+        }
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>
